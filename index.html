@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS AdmitLab | Top Computer Science Admissions</title>
+    <meta name="description" content="A glassmorphism admissions dashboard for top computer science schools with early deadline and applicant-type probability options." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <header class="app-header">
+      <div class="header-container">
+        <div class="logo-area">
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 17L10 5L14 13L17 8L21 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="logo-text">CS<span>AdmitLab</span></span>
+        </div>
+        <nav class="main-nav" aria-label="Dashboard sections">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#schools">Schools</a>
+          <a href="#method">Method</a>
+        </nav>
+        <div class="cycle-badge"><span class="pulse-indicator"></span>Top 20 CS</div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="section-kicker">Admissions intelligence</p>
+          <h1>Top CS Admissions <span class="gradient-text">Probability Lab</span></h1>
+          <p class="hero-subtitle">The old glass dashboard energy, rebuilt for computer science schools. Adjust CS-major, early deadline, international, in-state, out-of-state, and financial-aid views without losing the ranking context.</p>
+        </div>
+
+        <form class="control-card glass" aria-label="Admission probability options">
+          <div class="control-group">
+            <label for="applicant-type">Applicant type</label>
+            <select id="applicant-type">
+              <option value="domesticCs">Domestic CS applicant</option>
+              <option value="inStateCs">In-state public CS applicant</option>
+              <option value="outStateCs">Out-of-state public CS applicant</option>
+              <option value="internationalCs">International CS applicant</option>
+              <option value="internationalCsAid">International CS + aid</option>
+              <option value="internationalCsNoAid">International CS, no aid</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="round-type">Application round</label>
+            <select id="round-type">
+              <option value="overall">Overall / regular view</option>
+              <option value="early">Early deadline view</option>
+            </select>
+          </div>
+          <div class="control-note" id="selection-note">Domestic CS-major estimates are selected.</div>
+        </form>
+      </section>
+
+      <section class="kpi-grid" aria-label="Summary stats">
+        <article class="kpi-card glass">
+          <div class="kpi-header"><span class="kpi-label">Schools Tracked</span><span class="kpi-icon icon-blue">20</span></div>
+          <div class="kpi-value">20</div>
+          <div class="kpi-footer">Top CS programs</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-header"><span class="kpi-label">Public Schools</span><span class="kpi-icon icon-green" id="public-count-icon">0</span></div>
+          <div class="kpi-value" id="public-count">0</div>
+          <div class="kpi-footer">Residency options enabled</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-header"><span class="kpi-label">Median Estimate</span><span class="kpi-icon icon-purple">%</span></div>
+          <div class="kpi-value" id="median-rate">0%</div>
+          <div class="kpi-footer" id="median-context">Current selection</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-header"><span class="kpi-label">Most Selective</span><span class="kpi-icon icon-red">01</span></div>
+          <div class="kpi-value compact" id="most-selective">MIT</div>
+          <div class="kpi-footer" id="most-selective-rate">Current estimate</div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="dashboard">
+        <article class="panel-card glass chart-card">
+          <div class="card-header-actions">
+            <div>
+              <h2 class="section-title">Admission Probability Ranking</h2>
+              <p class="section-desc" id="chart-title">Domestic overall / regular view</p>
+            </div>
+            <div class="chart-badge">Lower is more selective</div>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </article>
+
+        <aside class="panel-card glass" id="method">
+          <h2 class="section-title">What The Options Mean</h2>
+          <div class="insight-list">
+            <div><span>Private</span><p>Shows domestic CS, international CS, and aid-sensitive international CS estimates.</p></div>
+            <div><span>Public</span><p>Switches between in-state CS, out-of-state CS, and international CS estimates.</p></div>
+            <div><span>Early</span><p>Uses EA, ED, REA, SCEA, or priority route where that route exists.</p></div>
+          </div>
+          <div class="chart-insight-box">
+            <h3>Planning note</h3>
+            <p>Most schools do not publish exact CS-major admit rates by residency or aid status. These are CS/direct-admit planning estimates, not school-wide admit rates or official admissions odds.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="schools-section" id="schools">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">School cards</p>
+            <h2 class="section-title">Top 20 Computer Science Schools</h2>
+          </div>
+          <div class="mini-legend"><span></span> Live estimates update from the controls</div>
+        </div>
+        <div class="schools-grid" id="school-grid"></div>
+      </section>
+
+      <footer class="sources glass">
+        Ranking set follows widely used undergraduate CS ranking groups, including
+        <a href="https://www.usnews.com/best-colleges/rankings/computer-science-overall" target="_blank" rel="noreferrer">U.S. News computer science rankings</a>.
+        Estimates are for planning and are not official CS-major, residency, or aid-status admit rates. UIUC shows Grainger CS separately from the less selective CS+X bucket.
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
