@@ -40,10 +40,17 @@
         <div class="hero-content">
           <p class="section-kicker">Admissions intelligence</p>
           <h1>Top CS Admissions <span class="gradient-text">Probability Lab</span></h1>
-          <p class="hero-subtitle">The old glass dashboard energy, rebuilt for computer science schools. Adjust CS-major, early deadline, international, in-state, out-of-state, and financial-aid views without losing the ranking context.</p>
+          <p class="hero-subtitle">The old glass dashboard energy, rebuilt for computer science schools. Start with CS-major estimates, then switch to overall school admissions when you want the broader campus-level view.</p>
         </div>
 
         <form class="control-card glass" aria-label="Admission probability options">
+          <div class="control-group">
+            <label for="admission-scope">Admission scope</label>
+            <select id="admission-scope">
+              <option value="cs">CS major / direct admit</option>
+              <option value="overall">Overall school admissions</option>
+            </select>
+          </div>
           <div class="control-group">
             <label for="applicant-type">Applicant type</label>
             <select id="applicant-type">
@@ -104,13 +111,13 @@
         <aside class="panel-card glass" id="method">
           <h2 class="section-title">What The Options Mean</h2>
           <div class="insight-list">
-            <div><span>Private</span><p>Shows domestic CS, international CS, and aid-sensitive international CS estimates.</p></div>
+            <div><span>Scope</span><p>Choose CS major / direct admit or overall school admissions first.</p></div>
             <div><span>Public</span><p>Switches between in-state CS, out-of-state CS, and international CS estimates.</p></div>
             <div><span>Early</span><p>Uses EA, ED, REA, SCEA, or priority route where that route exists.</p></div>
           </div>
           <div class="chart-insight-box">
             <h3>Planning note</h3>
-            <p>Most schools do not publish exact CS-major admit rates by residency or aid status. These are CS/direct-admit planning estimates, not school-wide admit rates or official admissions odds.</p>
+            <p>Use Admission scope to switch between CS/direct-admit estimates and broader overall school admissions. Most schools do not publish exact CS-major admit rates by residency or aid status, so the CS view stays clearly labeled as a planning estimate.</p>
           </div>
         </aside>
       </section>
@@ -129,7 +136,7 @@
       <footer class="sources glass">
         Ranking set follows widely used undergraduate CS ranking groups, including
         <a href="https://www.usnews.com/best-colleges/rankings/computer-science-overall" target="_blank" rel="noreferrer">U.S. News computer science rankings</a>.
-        Estimates are for planning and are not official CS-major, residency, or aid-status admit rates. UIUC shows Grainger CS separately from the less selective CS+X bucket.
+        CS estimates are for planning and are not official CS-major, residency, or aid-status admit rates. Overall view uses broader school-level admit-rate estimates. UIUC shows Grainger CS separately from the less selective CS+X bucket.
       </footer>
     </main>
 
