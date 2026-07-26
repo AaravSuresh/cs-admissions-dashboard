@@ -29,11 +29,22 @@
         <nav class="main-nav" aria-label="Dashboard sections">
           <a href="#dashboard">Dashboard</a>
           <a href="#schools">Schools</a>
-          <a href="#method">Method</a>
         </nav>
         <div class="cycle-badge"><span class="pulse-indicator"></span>Top 20 CS</div>
       </div>
     </header>
+
+    <div class="scope-modal" id="scope-modal" role="dialog" aria-modal="true" aria-labelledby="scope-modal-title">
+      <div class="scope-modal-card glass">
+        <p class="section-kicker">Choose your view</p>
+        <h2 id="scope-modal-title">Start with CS or overall admissions?</h2>
+        <p class="scope-modal-copy">Pick the lens you want first. You can switch later from the Admission scope dropdown.</p>
+        <div class="scope-actions">
+          <button type="button" class="scope-choice" data-scope-choice="cs">CS major / direct admit</button>
+          <button type="button" class="scope-choice" data-scope-choice="overall">Overall school admissions</button>
+        </div>
+      </div>
+    </div>
 
     <main class="app-main">
       <section class="hero-section">

@@ -21,6 +21,8 @@ const schools = [
   { rank: 20, name: "Yale CS", type: "Private", cs: 3.8, early: 8.7, intl: 2.2, intlNoAid: 2.2, intlAid: 2.2, overall: 3.9, overallEarly: 9.0, overallIntl: 2.2, overallIntlNoAid: 2.2, overallIntlAid: 2.2, location: "New Haven, CT", earlyRoute: "SCEA", aidPolicy: "Need-blind for international applicants" },
 ];
 
+const scopeModal = document.querySelector("#scope-modal");
+const scopeChoiceButtons = document.querySelectorAll("[data-scope-choice]");
 const scopeSelect = document.querySelector("#admission-scope");
 const applicantSelect = document.querySelector("#applicant-type");
 const roundSelect = document.querySelector("#round-type");
@@ -150,6 +152,14 @@ function render() {
     </article>
   `).join("");
 }
+
+scopeChoiceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    scopeSelect.value = button.dataset.scopeChoice;
+    scopeModal.classList.add("hidden");
+    render();
+  });
+});
 
 scopeSelect.addEventListener("change", render);
 applicantSelect.addEventListener("change", render);
