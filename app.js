@@ -49,6 +49,37 @@ schools.forEach((school) => {
   school.engineering.basis ??= "Modeled CE/ECE planning estimate; the school does not publish a separate current CE/ECE admit rate.";
 });
 
+const annualCosts = {
+  "MIT": { domestic: 92760, inState: 92760, outState: 92760, international: 92760 },
+  "Stanford": { domestic: 95800, inState: 95800, outState: 95800, international: 95800 },
+  "Carnegie Mellon SCS": { domestic: 90300, inState: 90300, outState: 90300, international: 90300 },
+  "UC Berkeley EECS/CS": { domestic: 49200, inState: 49200, outState: 84600, international: 84600 },
+  "UIUC Grainger CS": { domestic: 53200, inState: 41500, outState: 65000, international: 65000 },
+  "Georgia Tech CS": { domestic: 46500, inState: 33500, outState: 59000, international: 59000 },
+  "Washington CS": { domestic: 52000, inState: 36000, outState: 68000, international: 68000 },
+  "Cornell CS": { domestic: 93400, inState: 93400, outState: 93400, international: 93400 },
+  "Princeton CS": { domestic: 91600, inState: 91600, outState: 91600, international: 91600 },
+  "Caltech CS": { domestic: 94900, inState: 94900, outState: 94900, international: 94900 },
+  "UT Austin CS": { domestic: 49500, inState: 33000, outState: 66000, international: 66000 },
+  "Michigan CS": { domestic: 63500, inState: 41000, outState: 86000, international: 86000 },
+  "UCLA CS": { domestic: 62000, inState: 43000, outState: 81000, international: 81000 },
+  "UC San Diego CS": { domestic: 62000, inState: 43000, outState: 81000, international: 81000 },
+  "Columbia CS": { domestic: 96000, inState: 96000, outState: 96000, international: 96000 },
+  "Harvard CS": { domestic: 97600, inState: 97600, outState: 97600, international: 97600 },
+  "Purdue CS": { domestic: 46000, inState: 35000, outState: 57000, international: 57000 },
+  "Maryland CS": { domestic: 49000, inState: 34000, outState: 64000, international: 64000 },
+  "Wisconsin CS": { domestic: 47500, inState: 33000, outState: 62000, international: 62000 },
+  "Yale CS": { domestic: 93000, inState: 93000, outState: 93000, international: 93000 },
+};
+schools.forEach((school) => { school.annualCost = annualCosts[school.name]; });
+function annualCostFor(school, applicantType) {
+  if (applicantType === "inStateCs") return school.annualCost.inState;
+  if (applicantType === "outStateCs") return school.annualCost.outState;
+  if (applicantType.includes("international")) return school.annualCost.international;
+  return school.annualCost.domestic;
+}
+function formatCost(cost) { return `$${Math.round(cost / 1000)}K`; }
+
 const scopeModal = document.querySelector("#scope-modal");
 const scopeChoiceButtons = document.querySelectorAll("[data-scope-choice]");
 const scopeSelect = document.querySelector("#admission-scope");
@@ -139,6 +170,7 @@ function render() {
   const visibleSchools = scope === "uncommitted" ? schools.filter((school) => school.engineering?.uncommitted) : schools;
   const enriched = visibleSchools.map((school) => ({ ...school, ...estimateFor(school, applicantType, roundType, scope) })).sort((a, b) => a.estimate - b.estimate);
   const median = [...enriched].sort((a, b) => a.estimate - b.estimate)[Math.floor(enriched.length / 2)].estimate;
+  const medianCost = [...visibleSchools].map((school) => annualCostFor(school, applicantType)).sort((a, b) => a - b)[Math.floor(visibleSchools.length / 2)];
   const scopeLabel = scopeLabels[scope];
   document.querySelector("#public-count").textContent = visibleSchools.filter((school) => school.type === "Public").length;
   document.querySelector("#public-count-icon").textContent = visibleSchools.filter((school) => school.type === "Public").length;
@@ -146,6 +178,8 @@ function render() {
   document.querySelector("#median-context").textContent = `${applicantLabel(applicantType, scope)} selection`;
   document.querySelector("#most-selective").textContent = displayName(enriched[0], scope);
   document.querySelector("#most-selective-rate").textContent = `${formatRate(enriched[0].estimate)} estimate`;
+  document.querySelector("#median-cost").textContent = formatCost(medianCost);
+  document.querySelector("#cost-context").textContent = `${applicantLabel(applicantType, scope)} · before aid`;
   document.querySelector("#ranking-heading").textContent = `${sectionTitles[scope]} Ranking`;
   document.querySelector("#chart-title").textContent = `${applicantLabel(applicantType, scope)} · ${roundType === "early" ? "early deadline" : "overall / regular"} view`;
   document.querySelector("#selection-note").textContent = `${scopeLabel} is selected. ${applicantLabel(applicantType, scope)} estimates are shown.${scope === "uncommitted" ? ` ${visibleSchools.length} schools offer this route in the tracker.` : ""}`;
@@ -154,7 +188,7 @@ function render() {
   grid.innerHTML = enriched.map((school) => {
     const route = school.engineering;
     const entry = scope === "ce" ? (route.commonFirstYear ? "Common first year" : "Direct program") : scope === "uncommitted" ? "Uncommitted entry" : "Planning estimate";
-    return `<article class="school-card" data-rank="${school.rank}"><div class="card-top"><div><h3>${displayName(school, scope)}</h3><span class="type-badge">${school.type}</span></div><span class="rank">${school.rank}</span></div><span class="estimate">${formatRate(school.estimate)}</span><div class="meta"><div><span class="meta-label">${scope === "cs" ? "CS baseline" : scope === "overall" ? "Overall base" : scope === "uncommitted" ? "Uncommitted entry rate" : "CE/ECE entry rate"}</span><strong>${formatRate(baseFor(school, scope))}</strong></div><div><span class="meta-label">${scope === "cs" || scope === "overall" ? "Aid policy" : "Engineering entry"}</span><strong>${scope === "cs" || scope === "overall" ? (school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive") : entry}</strong></div></div><p class="note">${school.location}. ${scope === "cs" || scope === "overall" ? school.aidPolicy : `${route.basis}. ${route.route}`}.</p></article>`;
+    return `<article class="school-card" data-rank="${school.rank}"><div class="card-top"><div><h3>${displayName(school, scope)}</h3><span class="type-badge">${school.type}</span></div><span class="rank">${school.rank}</span></div><span class="estimate">${formatRate(school.estimate)}</span><div class="cost-line"><span>Est. annual cost</span><strong>${formatCost(annualCostFor(school, applicantType))}</strong><em>before aid</em></div><div class="meta"><div><span class="meta-label">${scope === "cs" ? "CS baseline" : scope === "overall" ? "Overall base" : scope === "uncommitted" ? "Uncommitted entry rate" : "CE/ECE entry rate"}</span><strong>${formatRate(baseFor(school, scope))}</strong></div><div><span class="meta-label">${scope === "cs" || scope === "overall" ? "Aid policy" : "Engineering entry"}</span><strong>${scope === "cs" || scope === "overall" ? (school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive") : entry}</strong></div></div><p class="note">${school.location}. ${scope === "cs" || scope === "overall" ? school.aidPolicy : `${route.basis}. ${route.route}`}.</p></article>`;
   }).join("");
 }
 scopeChoiceButtons.forEach((button) => button.addEventListener("click", () => { scopeSelect.value = button.dataset.scopeChoice; scopeModal.classList.add("hidden"); render(); }));
