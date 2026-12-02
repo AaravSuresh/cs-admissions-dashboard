@@ -26,8 +26,8 @@ const engineeringRoutes = {
   "Stanford": { ce: 3.9, intl: 2.2, intlAid: 1.5, intlNoAid: 2.8, commonFirstYear: true, uncommitted: 3.9, route: "Explore engineering before declaring" },
   "Carnegie Mellon SCS": { ce: 8.0, intl: 4.5, intlAid: 2.8, intlNoAid: 5.2, commonFirstYear: true, uncommitted: 11.3, route: "College of Engineering first-year entry" },
   "UC Berkeley EECS/CS": { ce: 6.0, inState: 7.5, outState: 4.7, intl: 3.1, intlAid: 1.5, intlNoAid: 3.3, commonFirstYear: false, uncommitted: 8.5, route: "Engineering undeclared option" },
-  "UIUC Grainger CS": { ce: 6.0, inState: 9.0, outState: 5.0, intl: 3.5, intlAid: 1.8, intlNoAid: 3.9, commonFirstYear: false, route: "Direct program application" },
-  "Georgia Tech CS": { ce: 12.5, inState: 28.0, outState: 9.8, intl: 6.5, intlAid: 3.0, intlNoAid: 7.0, commonFirstYear: true, uncommitted: 13.8, route: "Common first-year engineering" },
+  "UIUC Grainger CS": { ce: 23.3, inState: 23.3, outState: 23.3, intl: 23.3, intlAid: 23.3, intlNoAid: 23.3, commonFirstYear: false, route: "Grainger College engineering entry", basis: "Official 2026 Grainger College of Engineering first-choice-major admit rate" },
+  "Georgia Tech CS": { ce: 13.1, inState: 13.1, outState: 13.1, intl: 13.1, intlAid: 13.1, intlNoAid: 13.1, commonFirstYear: true, uncommitted: 13.1, route: "College of Engineering first-year entry", basis: "Official Fall 2024 Georgia Tech College of Engineering admit rate" },
   "Washington CS": { ce: 10.0, inState: 35.0, outState: 7.0, intl: 4.8, intlAid: 2.2, intlNoAid: 5.2, commonFirstYear: true, uncommitted: 20.0, route: "Engineering undeclared / placement route" },
   "Cornell CS": { ce: 9.0, intl: 5.2, intlAid: 3.1, intlNoAid: 6.0, commonFirstYear: true, uncommitted: 9.0, route: "College of Engineering common first year" },
   "Princeton CS": { ce: 4.6, intl: 2.6, intlAid: 2.6, intlNoAid: 2.6, commonFirstYear: true, uncommitted: 4.6, route: "BSE exploration before concentration" },
@@ -38,13 +38,16 @@ const engineeringRoutes = {
   "UC San Diego CS": { ce: 10.5, inState: 12.0, outState: 9.0, intl: 6.0, intlAid: 2.8, intlNoAid: 6.5, commonFirstYear: false, route: "Direct Jacobs program application" },
   "Columbia CS": { ce: 5.5, intl: 3.2, intlAid: 2.0, intlNoAid: 3.8, commonFirstYear: true, uncommitted: 5.5, route: "Fu Foundation first-year entry" },
   "Harvard CS": { ce: 3.7, intl: 2.1, intlAid: 2.1, intlNoAid: 2.1, commonFirstYear: true, uncommitted: 3.7, route: "Declare engineering after enrollment" },
-  "Purdue CS": { ce: 18.0, inState: 27.0, outState: 15.0, intl: 10.0, intlAid: 4.8, intlNoAid: 10.8, commonFirstYear: true, uncommitted: 22.0, route: "First-Year Engineering" },
-  "Maryland CS": { ce: 14.0, inState: 22.0, outState: 11.0, intl: 7.5, intlAid: 3.5, intlNoAid: 8.2, commonFirstYear: true, uncommitted: 19.0, route: "Letters & Sciences / engineering exploration" },
+  "Purdue CS": { ce: 34.0, inState: 34.0, outState: 34.0, intl: 34.0, intlAid: 34.0, intlNoAid: 34.0, commonFirstYear: true, uncommitted: 34.0, route: "First-Year Engineering", basis: "Official Fall 2025 Purdue Engineering first-year admit rate" },
+  "Maryland CS": { ce: 40.0, inState: 40.0, outState: 40.0, intl: 40.0, intlAid: 40.0, intlNoAid: 40.0, commonFirstYear: false, route: "Clark School engineering entry", basis: "Official Maryland Clark School engineering applicant admit rate" },
   "Wisconsin CS": { ce: 16.0, inState: 25.0, outState: 13.0, intl: 8.5, intlAid: 4.0, intlNoAid: 9.2, commonFirstYear: true, uncommitted: 23.0, route: "Engineering common first year" },
   "Yale CS": { ce: 3.9, intl: 2.2, intlAid: 2.2, intlNoAid: 2.2, commonFirstYear: true, uncommitted: 3.9, route: "Declare engineering after enrollment" },
 };
 
-schools.forEach((school) => { school.engineering = engineeringRoutes[school.name]; });
+schools.forEach((school) => {
+  school.engineering = engineeringRoutes[school.name];
+  school.engineering.basis ??= "Modeled CE/ECE planning estimate; the school does not publish a separate current CE/ECE admit rate.";
+});
 
 const scopeModal = document.querySelector("#scope-modal");
 const scopeChoiceButtons = document.querySelectorAll("[data-scope-choice]");
@@ -54,7 +57,31 @@ const roundSelect = document.querySelector("#round-type");
 const chart = document.querySelector("#bar-chart");
 const grid = document.querySelector("#school-grid");
 
-const scopeLabels = { cs: "CS major / direct admit", ce: "Computer Engineering / ECE", uncommitted: "uncommitted engineering", overall: "overall school admissions" };
+const scopeLabels = { cs: "CS major / direct admit", ce: "Computer Engineering / ECE path", uncommitted: "uncommitted engineering", overall: "overall school admissions" };
+const sectionTitles = { cs: "CS / Direct-Admission Rates", ce: "CE / ECE Admission-Path Rates", uncommitted: "Uncommitted Engineering Entry Rates", overall: "Overall School Admission Rates" };
+const schoolDisplayNames = {
+  "MIT": { cs: "MIT EECS / CS", ce: "MIT Electrical Engineering & CS", uncommitted: "MIT Engineering", overall: "MIT" },
+  "Stanford": { cs: "Stanford CS", ce: "Stanford Electrical Engineering", uncommitted: "Stanford Engineering", overall: "Stanford" },
+  "Carnegie Mellon SCS": { cs: "Carnegie Mellon SCS", ce: "Carnegie Mellon ECE", uncommitted: "Carnegie Mellon Engineering", overall: "Carnegie Mellon" },
+  "UC Berkeley EECS/CS": { cs: "UC Berkeley EECS / CS", ce: "UC Berkeley EECS", uncommitted: "UC Berkeley Engineering", overall: "UC Berkeley" },
+  "UIUC Grainger CS": { cs: "UIUC Grainger CS", ce: "UIUC Grainger ECE", uncommitted: "UIUC", overall: "UIUC" },
+  "Georgia Tech CS": { cs: "Georgia Tech CS", ce: "Georgia Tech ECE", uncommitted: "Georgia Tech Engineering", overall: "Georgia Tech" },
+  "Washington CS": { cs: "University of Washington CS", ce: "University of Washington CE", uncommitted: "University of Washington Engineering", overall: "University of Washington" },
+  "Cornell CS": { cs: "Cornell CS", ce: "Cornell ECE", uncommitted: "Cornell Engineering", overall: "Cornell" },
+  "Princeton CS": { cs: "Princeton CS", ce: "Princeton ECE", uncommitted: "Princeton Engineering", overall: "Princeton" },
+  "Caltech CS": { cs: "Caltech CS", ce: "Caltech Electrical Engineering", uncommitted: "Caltech Engineering", overall: "Caltech" },
+  "UT Austin CS": { cs: "UT Austin CS", ce: "UT Austin ECE", uncommitted: "UT Austin", overall: "UT Austin" },
+  "Michigan CS": { cs: "Michigan CS", ce: "Michigan Computer Engineering", uncommitted: "Michigan Engineering", overall: "Michigan" },
+  "UCLA CS": { cs: "UCLA CS", ce: "UCLA Computer Engineering", uncommitted: "UCLA", overall: "UCLA" },
+  "UC San Diego CS": { cs: "UC San Diego CS", ce: "UC San Diego ECE", uncommitted: "UC San Diego", overall: "UC San Diego" },
+  "Columbia CS": { cs: "Columbia CS", ce: "Columbia Electrical Engineering", uncommitted: "Columbia Engineering", overall: "Columbia" },
+  "Harvard CS": { cs: "Harvard CS", ce: "Harvard Electrical Engineering", uncommitted: "Harvard Engineering", overall: "Harvard" },
+  "Purdue CS": { cs: "Purdue CS", ce: "Purdue ECE", uncommitted: "Purdue First-Year Engineering", overall: "Purdue" },
+  "Maryland CS": { cs: "Maryland CS", ce: "Maryland ECE", uncommitted: "Maryland Engineering", overall: "Maryland" },
+  "Wisconsin CS": { cs: "Wisconsin CS", ce: "Wisconsin Computer Engineering", uncommitted: "Wisconsin Engineering", overall: "Wisconsin" },
+  "Yale CS": { cs: "Yale CS", ce: "Yale Electrical Engineering", uncommitted: "Yale Engineering", overall: "Yale" },
+};
+function displayName(school, scope) { return schoolDisplayNames[school.name]?.[scope] ?? school.name; }
 
 function formatRate(rate) { return `${rate.toFixed(rate < 10 ? 1 : 0)}%`; }
 function applicantLabel(value, scope = scopeSelect.value) {
@@ -117,16 +144,17 @@ function render() {
   document.querySelector("#public-count-icon").textContent = visibleSchools.filter((school) => school.type === "Public").length;
   document.querySelector("#median-rate").textContent = formatRate(median);
   document.querySelector("#median-context").textContent = `${applicantLabel(applicantType, scope)} selection`;
-  document.querySelector("#most-selective").textContent = enriched[0].name;
+  document.querySelector("#most-selective").textContent = displayName(enriched[0], scope);
   document.querySelector("#most-selective-rate").textContent = `${formatRate(enriched[0].estimate)} estimate`;
+  document.querySelector("#ranking-heading").textContent = `${sectionTitles[scope]} Ranking`;
   document.querySelector("#chart-title").textContent = `${applicantLabel(applicantType, scope)} · ${roundType === "early" ? "early deadline" : "overall / regular"} view`;
   document.querySelector("#selection-note").textContent = `${scopeLabel} is selected. ${applicantLabel(applicantType, scope)} estimates are shown.${scope === "uncommitted" ? ` ${visibleSchools.length} schools offer this route in the tracker.` : ""}`;
-  document.querySelector(".schools-section .section-title").textContent = scope === "uncommitted" ? "Schools With Uncommitted Engineering Entry" : scope === "ce" ? "Top 20 CS Schools: CE / ECE Path" : "Top 20 CS Schools";
-  chart.innerHTML = enriched.map((school) => `<div class="bar-row"><span class="rank">${school.rank}</span><div class="school-name">${school.name}</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--rate: ${school.estimate};"></div></div><div class="rate-value">${formatRate(school.estimate)}</div></div>`).join("");
+  document.querySelector(".schools-section .section-title").textContent = sectionTitles[scope];
+  chart.innerHTML = enriched.map((school) => `<div class="bar-row"><span class="rank">${school.rank}</span><div class="school-name">${displayName(school, scope)}</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--rate: ${school.estimate};"></div></div><div class="rate-value">${formatRate(school.estimate)}</div></div>`).join("");
   grid.innerHTML = enriched.map((school) => {
     const route = school.engineering;
     const entry = scope === "ce" ? (route.commonFirstYear ? "Common first year" : "Direct program") : scope === "uncommitted" ? "Uncommitted entry" : "Planning estimate";
-    return `<article class="school-card" data-rank="${school.rank}"><div class="card-top"><div><h3>${school.name}</h3><span class="type-badge">${school.type}</span></div><span class="rank">${school.rank}</span></div><span class="estimate">${formatRate(school.estimate)}</span><div class="meta"><div><span class="meta-label">${scope === "cs" ? "CS baseline" : scope === "overall" ? "Overall base" : scope === "uncommitted" ? "Uncommitted base" : "CE/ECE baseline"}</span><strong>${formatRate(baseFor(school, scope))}</strong></div><div><span class="meta-label">${scope === "cs" || scope === "overall" ? "Aid policy" : "Engineering entry"}</span><strong>${scope === "cs" || scope === "overall" ? (school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive") : entry}</strong></div></div><p class="note">${school.location}. ${scope === "cs" || scope === "overall" ? school.aidPolicy : route.route}.</p></article>`;
+    return `<article class="school-card" data-rank="${school.rank}"><div class="card-top"><div><h3>${displayName(school, scope)}</h3><span class="type-badge">${school.type}</span></div><span class="rank">${school.rank}</span></div><span class="estimate">${formatRate(school.estimate)}</span><div class="meta"><div><span class="meta-label">${scope === "cs" ? "CS baseline" : scope === "overall" ? "Overall base" : scope === "uncommitted" ? "Uncommitted entry rate" : "CE/ECE entry rate"}</span><strong>${formatRate(baseFor(school, scope))}</strong></div><div><span class="meta-label">${scope === "cs" || scope === "overall" ? "Aid policy" : "Engineering entry"}</span><strong>${scope === "cs" || scope === "overall" ? (school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive") : entry}</strong></div></div><p class="note">${school.location}. ${scope === "cs" || scope === "overall" ? school.aidPolicy : `${route.basis}. ${route.route}`}.</p></article>`;
   }).join("");
 }
 scopeChoiceButtons.forEach((button) => button.addEventListener("click", () => { scopeSelect.value = button.dataset.scopeChoice; scopeModal.classList.add("hidden"); render(); }));

@@ -41,7 +41,7 @@
         <p class="scope-modal-copy">Compare CS, CE/ECE, overall admissions, or the uncommitted engineering routes that specific schools offer. You can switch later.</p>
         <div class="scope-actions">
           <button type="button" class="scope-choice" data-scope-choice="cs">CS major / direct admit</button>
-          <button type="button" class="scope-choice" data-scope-choice="ce">Computer engineering / ECE</button>
+          <button type="button" class="scope-choice" data-scope-choice="ce">Computer engineering / ECE path</button>
           <button type="button" class="scope-choice" data-scope-choice="uncommitted">Uncommitted engineering</button>
           <button type="button" class="scope-choice" data-scope-choice="overall">Overall school admissions</button>
         </div>
@@ -61,7 +61,7 @@
             <label for="admission-scope">Admission scope</label>
             <select id="admission-scope">
               <option value="cs">CS major / direct admit</option>
-              <option value="ce">Computer engineering / ECE</option>
+              <option value="ce">Computer engineering / ECE path</option>
               <option value="uncommitted">Uncommitted engineering</option>
               <option value="overall">Overall school admissions</option>
             </select>
@@ -115,7 +115,7 @@
         <article class="panel-card glass chart-card">
           <div class="card-header-actions">
             <div>
-              <h2 class="section-title">Admission Probability Ranking</h2>
+              <h2 class="section-title" id="ranking-heading">CS / Direct-Admission Rates Ranking</h2>
               <p class="section-desc" id="chart-title">Domestic overall / regular view</p>
             </div>
             <div class="chart-badge">Lower is more selective</div>
@@ -132,7 +132,7 @@
           </div>
           <div class="chart-insight-box">
             <h3>Planning note</h3>
-            <p>Use Admission scope to switch among CS/direct-admit, Computer Engineering / ECE, uncommitted engineering, and overall admissions. Exact major-level, residency, and aid-status rates are rarely published, so these views are directional planning estimates.</p>
+            <p>Use Admission scope to switch among CS/direct-admit, Computer Engineering / ECE, uncommitted engineering, and overall admissions. Official engineering-college rates are used where published; schools without a separate CE/ECE rate are clearly shown as directional planning estimates.</p>
           </div>
         </aside>
       </section>
@@ -141,7 +141,7 @@
         <div class="section-heading-row">
           <div>
             <p class="section-kicker">School cards</p>
-            <h2 class="section-title">Top 20 CS Schools</h2>
+            <h2 class="section-title">20 Schools With CS & Engineering Paths</h2>
           </div>
           <div class="mini-legend"><span></span> Live estimates update from the controls</div>
         </div>
@@ -149,9 +149,9 @@
       </section>
 
       <footer class="sources glass">
-        Ranking set follows widely used undergraduate CS ranking groups, including
+        School selection follows widely used undergraduate CS and engineering ranking groups, including
         <a href="https://www.usnews.com/best-colleges/rankings/computer-science-overall" target="_blank" rel="noreferrer">U.S. News computer science rankings</a>.
-        CS and CE/ECE estimates are for planning and are not official major-level, residency, or aid-status admit rates. Uncommitted engineering is shown only where the school has that entry path. Overall view uses broader school-level admit-rate estimates. UIUC shows Grainger CS separately from the less selective CS+X bucket.
+        CS figures are planning estimates. For CE/ECE, official engineering-college rates are used when a school publishes them; the rest are identified as planning estimates because many schools do not release a separate CE/ECE admit rate. Uncommitted engineering is shown only where the school has that entry path. Overall view uses broader school-level admit-rate estimates. UIUC shows Grainger CS separately from the less selective CS+X bucket.
       </footer>
     </main>
 
