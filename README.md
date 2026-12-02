@@ -1,14 +1,16 @@
-# CS Admissions Dashboard
+# Admissions Selectivity Index
 
-A dark glassmorphism admissions dashboard for comparing top computer science schools by estimated admit probability.
+A dark glassmorphism admissions dashboard for comparing top CS schools across CS direct-admit, Computer Engineering / ECE, uncommitted engineering, and overall admissions.
 
-When the site opens, users are prompted to choose between **CS major / direct-admit estimates** and **overall school admissions**. They can switch modes later from the Admission scope dropdown, then filter by applicant type and application round.
+When the site opens, users are prompted to choose between **CS major / direct-admit**, **Computer Engineering / ECE**, **uncommitted engineering**, and **overall school admissions**. They can switch modes later from the Admission scope dropdown, then filter by applicant type and application round.
 
 ## Features
 
 - Top 20 computer science school comparison
-- First-open prompt to choose CS or overall admissions scope
+- First-open prompt to choose an admissions path
 - CS major / direct-admit mode
+- Computer Engineering / ECE mode
+- Uncommitted engineering mode, filtered to schools that offer it
 - Overall school admissions mode
 - Applicant-type filters:
   - Domestic
@@ -59,4 +61,4 @@ This is a static website, so it can be deployed on Vercel, Netlify, or GitHub Pa
 
 ## Notes
 
-The CS-major numbers are directional planning estimates, not official university-published major-level admit rates. Overall mode provides broader school-level context. Some schools do not publish exact CS, residency, or aid-status admit rates.
+CS and CE/ECE figures are directional planning estimates, not official university-published major-level admit rates. The uncommitted engineering view includes only schools with an applicable pathway. Overall mode provides broader school-level context. Some schools do not publish exact major, residency, or aid-status admit rates.

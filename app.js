@@ -21,6 +21,31 @@ const schools = [
   { rank: 20, name: "Yale CS", type: "Private", cs: 3.8, early: 8.7, intl: 2.2, intlNoAid: 2.2, intlAid: 2.2, overall: 3.9, overallEarly: 9.0, overallIntl: 2.2, overallIntlNoAid: 2.2, overallIntlAid: 2.2, location: "New Haven, CT", earlyRoute: "SCEA", aidPolicy: "Need-blind for international applicants" },
 ];
 
+const engineeringRoutes = {
+  "MIT": { ce: 4.5, intl: 2.6, intlAid: 2.6, intlNoAid: 2.6, commonFirstYear: true, uncommitted: 4.5, route: "Common first-year engineering" },
+  "Stanford": { ce: 3.9, intl: 2.2, intlAid: 1.5, intlNoAid: 2.8, commonFirstYear: true, uncommitted: 3.9, route: "Explore engineering before declaring" },
+  "Carnegie Mellon SCS": { ce: 8.0, intl: 4.5, intlAid: 2.8, intlNoAid: 5.2, commonFirstYear: true, uncommitted: 11.3, route: "College of Engineering first-year entry" },
+  "UC Berkeley EECS/CS": { ce: 6.0, inState: 7.5, outState: 4.7, intl: 3.1, intlAid: 1.5, intlNoAid: 3.3, commonFirstYear: false, uncommitted: 8.5, route: "Engineering undeclared option" },
+  "UIUC Grainger CS": { ce: 6.0, inState: 9.0, outState: 5.0, intl: 3.5, intlAid: 1.8, intlNoAid: 3.9, commonFirstYear: false, route: "Direct program application" },
+  "Georgia Tech CS": { ce: 12.5, inState: 28.0, outState: 9.8, intl: 6.5, intlAid: 3.0, intlNoAid: 7.0, commonFirstYear: true, uncommitted: 13.8, route: "Common first-year engineering" },
+  "Washington CS": { ce: 10.0, inState: 35.0, outState: 7.0, intl: 4.8, intlAid: 2.2, intlNoAid: 5.2, commonFirstYear: true, uncommitted: 20.0, route: "Engineering undeclared / placement route" },
+  "Cornell CS": { ce: 9.0, intl: 5.2, intlAid: 3.1, intlNoAid: 6.0, commonFirstYear: true, uncommitted: 9.0, route: "College of Engineering common first year" },
+  "Princeton CS": { ce: 4.6, intl: 2.6, intlAid: 2.6, intlNoAid: 2.6, commonFirstYear: true, uncommitted: 4.6, route: "BSE exploration before concentration" },
+  "Caltech CS": { ce: 3.1, intl: 1.8, intlAid: 1.2, intlNoAid: 2.2, commonFirstYear: true, uncommitted: 3.1, route: "Common core before option selection" },
+  "UT Austin CS": { ce: 9.0, inState: 14.0, outState: 4.8, intl: 3.5, intlAid: 1.6, intlNoAid: 3.8, commonFirstYear: false, route: "Direct Cockrell program application" },
+  "Michigan CS": { ce: 12.0, inState: 20.0, outState: 9.5, intl: 6.5, intlAid: 3.1, intlNoAid: 7.0, commonFirstYear: true, uncommitted: 18.0, route: "Engineering undeclared option" },
+  "UCLA CS": { ce: 6.0, inState: 7.0, outState: 5.1, intl: 3.5, intlAid: 1.6, intlNoAid: 3.8, commonFirstYear: false, route: "Direct HSSEAS program application" },
+  "UC San Diego CS": { ce: 10.5, inState: 12.0, outState: 9.0, intl: 6.0, intlAid: 2.8, intlNoAid: 6.5, commonFirstYear: false, route: "Direct Jacobs program application" },
+  "Columbia CS": { ce: 5.5, intl: 3.2, intlAid: 2.0, intlNoAid: 3.8, commonFirstYear: true, uncommitted: 5.5, route: "Fu Foundation first-year entry" },
+  "Harvard CS": { ce: 3.7, intl: 2.1, intlAid: 2.1, intlNoAid: 2.1, commonFirstYear: true, uncommitted: 3.7, route: "Declare engineering after enrollment" },
+  "Purdue CS": { ce: 18.0, inState: 27.0, outState: 15.0, intl: 10.0, intlAid: 4.8, intlNoAid: 10.8, commonFirstYear: true, uncommitted: 22.0, route: "First-Year Engineering" },
+  "Maryland CS": { ce: 14.0, inState: 22.0, outState: 11.0, intl: 7.5, intlAid: 3.5, intlNoAid: 8.2, commonFirstYear: true, uncommitted: 19.0, route: "Letters & Sciences / engineering exploration" },
+  "Wisconsin CS": { ce: 16.0, inState: 25.0, outState: 13.0, intl: 8.5, intlAid: 4.0, intlNoAid: 9.2, commonFirstYear: true, uncommitted: 23.0, route: "Engineering common first year" },
+  "Yale CS": { ce: 3.9, intl: 2.2, intlAid: 2.2, intlNoAid: 2.2, commonFirstYear: true, uncommitted: 3.9, route: "Declare engineering after enrollment" },
+};
+
+schools.forEach((school) => { school.engineering = engineeringRoutes[school.name]; });
+
 const scopeModal = document.querySelector("#scope-modal");
 const scopeChoiceButtons = document.querySelectorAll("[data-scope-choice]");
 const scopeSelect = document.querySelector("#admission-scope");
@@ -29,138 +54,82 @@ const roundSelect = document.querySelector("#round-type");
 const chart = document.querySelector("#bar-chart");
 const grid = document.querySelector("#school-grid");
 
-function formatRate(rate) {
-  return `${rate.toFixed(rate < 10 ? 1 : 0)}%`;
-}
+const scopeLabels = { cs: "CS major / direct admit", ce: "Computer Engineering / ECE", uncommitted: "uncommitted engineering", overall: "overall school admissions" };
 
+function formatRate(rate) { return `${rate.toFixed(rate < 10 ? 1 : 0)}%`; }
 function applicantLabel(value, scope = scopeSelect.value) {
-  const mode = scope === "cs" ? "CS" : "overall";
-  return {
-    domesticCs: scope === "cs" ? "Domestic CS" : "Domestic overall",
-    inStateCs: `In-state ${mode}`,
-    outStateCs: `Out-of-state ${mode}`,
-    internationalCs: `International ${mode}`,
-    internationalCsAid: `International ${mode} + aid`,
-    internationalCsNoAid: `International ${mode}, no aid`,
-  }[value];
+  const mode = scope === "cs" ? "CS" : scope === "ce" ? "CE/ECE" : scope === "uncommitted" ? "uncommitted engineering" : "overall";
+  return { domesticCs: `Domestic ${mode}`, inStateCs: `In-state ${mode}`, outStateCs: `Out-of-state ${mode}`, internationalCs: `International ${mode}`, internationalCsAid: `International ${mode} + aid`, internationalCsNoAid: `International ${mode}, no aid` }[value];
 }
-
 function rateKey(applicantType, scope) {
   if (scope === "cs") return applicantType;
-  return {
-    inStateCs: "inStateOverall",
-    outStateCs: "outStateOverall",
-    internationalCs: "internationalOverall",
-    internationalCsAid: "internationalOverallAid",
-    internationalCsNoAid: "internationalOverallNoAid",
-  }[applicantType];
+  if (scope === "overall") return { inStateCs: "inStateOverall", outStateCs: "outStateOverall", internationalCs: "internationalOverall", internationalCsAid: "internationalOverallAid", internationalCsNoAid: "internationalOverallNoAid" }[applicantType];
+  return { inStateCs: "inState", outStateCs: "outState", internationalCs: "intl", internationalCsAid: "intlAid", internationalCsNoAid: "intlNoAid" }[applicantType];
 }
-
-function estimateFor(school, applicantType, roundType, scope) {
+function generalEstimate(school, applicantType, roundType, scope) {
   const baseField = scope === "cs" ? "cs" : "overall";
   const earlyField = scope === "cs" ? "early" : "overallEarly";
   let estimate = school[baseField];
-  let note = scope === "cs" ? "CS-major/direct-admit estimate." : "Overall school-level estimate.";
-
+  let note = scope === "cs" ? "CS-major/direct-admit planning estimate." : "Overall school-level planning estimate.";
   if (school.type === "Public") {
-    if (applicantType === "domesticCs") {
-      estimate = school[baseField];
-      note = scope === "cs"
-        ? "Blended domestic CS estimate; use residency options for publics."
-        : "Blended domestic overall estimate; use residency options for publics.";
-    } else {
-      estimate = school.residency[rateKey(applicantType, scope)];
-      note = `${applicantLabel(applicantType, scope)} public-school estimate.`;
-    }
+    if (applicantType !== "domesticCs") { estimate = school.residency[rateKey(applicantType, scope)]; note = `${applicantLabel(applicantType, scope)} public-school planning estimate.`; }
   } else if (scope === "cs") {
-    if (applicantType === "internationalCs") {
-      estimate = school.intl;
-      note = "International CS estimate.";
-    } else if (applicantType === "internationalCsAid") {
-      estimate = school.intlAid;
-      note = school.intlAid === school.intlNoAid ? "International CS with aid; school is modeled as need-blind." : "International CS with aid estimate.";
-    } else if (applicantType === "internationalCsNoAid") {
-      estimate = school.intlNoAid;
-      note = school.intlAid === school.intlNoAid ? "International CS without aid; school is modeled as need-blind." : "International CS without aid estimate.";
-    }
-  } else if (applicantType === "internationalCs") {
-    estimate = school.overallIntl;
-    note = "International overall admissions estimate.";
-  } else if (applicantType === "internationalCsAid") {
-    estimate = school.overallIntlAid;
-    note = school.overallIntlAid === school.overallIntlNoAid ? "International overall with aid; school is modeled as need-blind." : "International overall with aid estimate.";
-  } else if (applicantType === "internationalCsNoAid") {
-    estimate = school.overallIntlNoAid;
-    note = school.overallIntlAid === school.overallIntlNoAid ? "International overall without aid; school is modeled as need-blind." : "International overall without aid estimate.";
-  }
-
-  if (roundType === "early") {
-    if (school.earlyRoute === "None") {
-      note = `${note} No separate early route.`;
-    } else if (applicantType.includes("international") && school.type === "Public") {
-      estimate = Math.min(estimate * 1.08, school[earlyField] ?? estimate);
-      note = `${note} Early route: ${school.earlyRoute}.`;
-    } else {
-      estimate = school[earlyField] ?? estimate * 1.12;
-      note = `${note} Early route: ${school.earlyRoute}.`;
-    }
-  }
-
-  return { estimate: Math.max(0.4, Math.min(estimate, 65)), note };
+    if (applicantType === "internationalCs") { estimate = school.intl; note = "International CS planning estimate."; }
+    if (applicantType === "internationalCsAid") { estimate = school.intlAid; note = school.intlAid === school.intlNoAid ? "International CS with aid; modeled as need-blind." : "International CS with aid planning estimate."; }
+    if (applicantType === "internationalCsNoAid") { estimate = school.intlNoAid; note = school.intlAid === school.intlNoAid ? "International CS without aid; modeled as need-blind." : "International CS without aid planning estimate."; }
+  } else if (applicantType === "internationalCs") { estimate = school.overallIntl; note = "International overall planning estimate."; }
+  else if (applicantType === "internationalCsAid") { estimate = school.overallIntlAid; note = school.overallIntlAid === school.overallIntlNoAid ? "International overall with aid; modeled as need-blind." : "International overall with aid planning estimate."; }
+  else if (applicantType === "internationalCsNoAid") { estimate = school.overallIntlNoAid; note = school.overallIntlAid === school.overallIntlNoAid ? "International overall without aid; modeled as need-blind." : "International overall without aid planning estimate."; }
+  if (roundType === "early" && school.earlyRoute !== "None") { estimate = school[earlyField] ?? estimate * 1.12; note = `${note} Early route: ${school.earlyRoute}.`; }
+  if (roundType === "early" && school.earlyRoute === "None") note = `${note} No separate early route.`;
+  return { estimate, note };
 }
-
+function engineeringEstimate(school, applicantType, roundType, scope) {
+  const route = school.engineering;
+  let estimate = scope === "uncommitted" ? route.uncommitted : route.ce;
+  let note = `${route.route}.`;
+  if (applicantType !== "domesticCs") {
+    estimate = route[rateKey(applicantType, scope)] ?? (scope === "uncommitted" ? route.uncommitted * (applicantType.includes("international") ? 0.55 : 0.78) : route.ce);
+    note = `${route.route} ${applicantLabel(applicantType, scope)} planning estimate.`;
+  }
+  if (roundType === "early" && school.earlyRoute !== "None") { estimate = Math.min(estimate * 1.12, 65); note = `${note} Early route: ${school.earlyRoute}.`; }
+  if (roundType === "early" && school.earlyRoute === "None") note = `${note} No separate early route.`;
+  return { estimate, note };
+}
+function estimateFor(school, applicantType, roundType, scope) {
+  const result = scope === "ce" || scope === "uncommitted" ? engineeringEstimate(school, applicantType, roundType, scope) : generalEstimate(school, applicantType, roundType, scope);
+  return { estimate: Math.max(0.4, Math.min(result.estimate, 65)), note: result.note };
+}
+function baseFor(school, scope) {
+  if (scope === "cs") return school.cs;
+  if (scope === "overall") return school.overall;
+  return scope === "uncommitted" ? school.engineering.uncommitted : school.engineering.ce;
+}
 function render() {
   const scope = scopeSelect.value;
   const applicantType = applicantSelect.value;
   const roundType = roundSelect.value;
-  const enriched = schools
-    .map((school) => ({ ...school, ...estimateFor(school, applicantType, roundType, scope) }))
-    .sort((a, b) => a.estimate - b.estimate);
+  const visibleSchools = scope === "uncommitted" ? schools.filter((school) => school.engineering?.uncommitted) : schools;
+  const enriched = visibleSchools.map((school) => ({ ...school, ...estimateFor(school, applicantType, roundType, scope) })).sort((a, b) => a.estimate - b.estimate);
   const median = [...enriched].sort((a, b) => a.estimate - b.estimate)[Math.floor(enriched.length / 2)].estimate;
-  const scopeLabel = scope === "cs" ? "CS major" : "overall school";
-
-  document.querySelector("#public-count").textContent = schools.filter((school) => school.type === "Public").length;
-  document.querySelector("#public-count-icon").textContent = schools.filter((school) => school.type === "Public").length;
+  const scopeLabel = scopeLabels[scope];
+  document.querySelector("#public-count").textContent = visibleSchools.filter((school) => school.type === "Public").length;
+  document.querySelector("#public-count-icon").textContent = visibleSchools.filter((school) => school.type === "Public").length;
   document.querySelector("#median-rate").textContent = formatRate(median);
   document.querySelector("#median-context").textContent = `${applicantLabel(applicantType, scope)} selection`;
   document.querySelector("#most-selective").textContent = enriched[0].name;
   document.querySelector("#most-selective-rate").textContent = `${formatRate(enriched[0].estimate)} estimate`;
   document.querySelector("#chart-title").textContent = `${applicantLabel(applicantType, scope)} · ${roundType === "early" ? "early deadline" : "overall / regular"} view`;
-  document.querySelector("#selection-note").textContent = `${scopeLabel} mode is selected. ${applicantLabel(applicantType, scope)} estimates are shown. ${roundType === "early" ? "Early route effects are included where applicable." : "Overall / regular view is selected."}`;
-
-  chart.innerHTML = enriched.map((school) => `
-    <div class="bar-row">
-      <span class="rank">${school.rank}</span>
-      <div class="school-name">${school.name}</div>
-      <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--rate: ${school.estimate};"></div></div>
-      <div class="rate-value">${formatRate(school.estimate)}</div>
-    </div>
-  `).join("");
-
-  grid.innerHTML = enriched.map((school) => `
-    <article class="school-card" data-rank="${school.rank}">
-      <div class="card-top">
-        <div><h3>${school.name}</h3><span class="type-badge">${school.type}</span></div>
-        <span class="rank">${school.rank}</span>
-      </div>
-      <span class="estimate">${formatRate(school.estimate)}</span>
-      <div class="meta">
-        <div><span class="meta-label">${scope === "cs" ? "CS baseline" : "Overall base"}</span><strong>${formatRate(scope === "cs" ? school.cs : school.overall)}</strong></div>
-        <div><span class="meta-label">Aid policy</span><strong>${school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive"}</strong></div>
-      </div>
-      <p class="note">${school.location}. ${school.note} ${school.aidPolicy}.</p>
-    </article>
-  `).join("");
+  document.querySelector("#selection-note").textContent = `${scopeLabel} is selected. ${applicantLabel(applicantType, scope)} estimates are shown.${scope === "uncommitted" ? ` ${visibleSchools.length} schools offer this route in the tracker.` : ""}`;
+  document.querySelector(".schools-section .section-title").textContent = scope === "uncommitted" ? "Schools With Uncommitted Engineering Entry" : scope === "ce" ? "Top 20 CS Schools: CE / ECE Path" : "Top 20 CS Schools";
+  chart.innerHTML = enriched.map((school) => `<div class="bar-row"><span class="rank">${school.rank}</span><div class="school-name">${school.name}</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--rate: ${school.estimate};"></div></div><div class="rate-value">${formatRate(school.estimate)}</div></div>`).join("");
+  grid.innerHTML = enriched.map((school) => {
+    const route = school.engineering;
+    const entry = scope === "ce" ? (route.commonFirstYear ? "Common first year" : "Direct program") : scope === "uncommitted" ? "Uncommitted entry" : "Planning estimate";
+    return `<article class="school-card" data-rank="${school.rank}"><div class="card-top"><div><h3>${school.name}</h3><span class="type-badge">${school.type}</span></div><span class="rank">${school.rank}</span></div><span class="estimate">${formatRate(school.estimate)}</span><div class="meta"><div><span class="meta-label">${scope === "cs" ? "CS baseline" : scope === "overall" ? "Overall base" : scope === "uncommitted" ? "Uncommitted base" : "CE/ECE baseline"}</span><strong>${formatRate(baseFor(school, scope))}</strong></div><div><span class="meta-label">${scope === "cs" || scope === "overall" ? "Aid policy" : "Engineering entry"}</span><strong>${scope === "cs" || scope === "overall" ? (school.aidPolicy.includes("Need-blind") ? "Need-blind" : "Aid-sensitive") : entry}</strong></div></div><p class="note">${school.location}. ${scope === "cs" || scope === "overall" ? school.aidPolicy : route.route}.</p></article>`;
+  }).join("");
 }
-
-scopeChoiceButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    scopeSelect.value = button.dataset.scopeChoice;
-    scopeModal.classList.add("hidden");
-    render();
-  });
-});
-
+scopeChoiceButtons.forEach((button) => button.addEventListener("click", () => { scopeSelect.value = button.dataset.scopeChoice; scopeModal.classList.add("hidden"); render(); }));
 scopeSelect.addEventListener("change", render);
 applicantSelect.addEventListener("change", render);
 roundSelect.addEventListener("change", render);
